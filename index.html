@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PT Sinar Energi Utama — Mitra Pasokan Biomassa Berkelanjutan</title>
+  <meta name="description" content="PT Sinar Energi Utama — Penyedia dan mitra pasokan biomassa berkelanjutan untuk co-firing PLTU, industri energi, biochar, dan ekspor di Indonesia." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Newsreader, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              DEFAULT: '#143326',
+              dark: '#0D231A',
+              light: '#1E4A38',
+              muted: '#2B5B47'
+            },
+            cream: {
+              DEFAULT: '#F7F6F2',
+              dark: '#ECEAE2',
+              card: '#FFFFFF'
+            },
+            ochre: {
+              DEFAULT: '#C48E3F',
+              hover: '#B07C30',
+              light: '#FBF5EA'
+            },
+            ink: {
+              DEFAULT: '#18221D',
+              muted: '#526059'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Newsreader"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Editorial Industrial Base Styling */
+    body {
+      background-color: #F7F6F2;
+      color: #18221D;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle architectural grid background */
+    .bg-grid-pattern {
+      background-image: linear-gradient(to right, rgba(20, 51, 38, 0.04) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(20, 51, 38, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .bg-grid-dark {
+      background-image: linear-gradient(to right, rgba(247, 246, 242, 0.05) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(247, 246, 242, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Smooth SPA Page Transition */
+    .spa-page {
+      display: none;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .spa-page.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #ECEAE2; }
+    ::-webkit-scrollbar-thumb { background: #143326; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #1E4A38; }
+
+    /* Modal / Lightbox backdrop */
+    .backdrop-blur-modal {
+      backdrop-filter: blur(6px);
+      background-color: rgba(13, 35, 26, 0.72);
+    }
+
+    /* Hide scrollbar for horizontal pill filters on mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-ochre/30 selection:text-forest-dark">
+
+  <!-- ===================== STICKY HEADER ===================== -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-forest/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <button onclick="navigateTo('beranda')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-10 h-10 rounded-lg bg-forest text-cream flex items-center justify-center shadow-sm group-hover:bg-forest-light transition-colors shrink-0">
+            <!-- Custom Geometric Leaf/Energy Mark -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L4 7v6c0 5 3.5 8.5 8 9.5 4.5-1 8-4.5 8-9.5V7l-8-5z" stroke="#C48E3F" />
+              <path d="M12 7v10" />
+              <path d="M12 11l3-2.5" />
+              <path d="M12 13.5L9 11" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="font-serif font-semibold text-lg tracking-tight text-forest">Sinar Energi Utama</div>
+            <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-ink-muted">sinarenergiutama.co.id</div>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
+          <button data-nav="beranda" onclick="navigateTo('beranda')" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-forest bg-forest/5 transition-colors" data-i18n="nav_home">Beranda</button>
+          <button data-nav="tentang" onclick="navigateTo('tentang')" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-ink-muted hover:text-forest hover:bg-forest/5 transition-colors" data-i18n="nav_about">Tentang Kami</button>
+          <button data-nav="biomassa" onclick="navigateTo('biomassa')" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-ink-muted hover:text-forest hover:bg-forest/5 transition-colors" data-i18n="nav_biomass">Biomassa</button>
+          <button data-nav="galeri" onclick="navigateTo('galeri')" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-ink-muted hover:text-forest hover:bg-forest/5 transition-colors" data-i18n="nav_gallery">Galeri</button>
+          <button data-nav="kontak" onclick="navigateTo('kontak')" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-ink-muted hover:text-forest hover:bg-forest/5 transition-colors" data-i18n="nav_contact">Kontak Kami</button>
+        </nav>
+
+        <!-- Right Actions: Language Toggle + CTA -->
+        <div class="hidden sm:flex items-center gap-3">
+          <!-- Language Toggle -->
+          <div class="inline-flex items-center p-1 rounded-lg bg-cream-dark border border-forest/10 font-mono text-xs" role="group" aria-label="Language Switcher">
+            <button id="lang-id" onclick="setLanguage('id')" class="px-2.5 py-1 rounded-md bg-forest text-cream font-medium transition-colors">ID</button>
+            <button id="lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-md text-ink-muted hover:text-forest font-medium transition-colors">EN</button>
+          </div>
+          <!-- Primary CTA -->
+          <button onclick="navigateTo('kontak')" class="px-5 py-2.5 rounded-lg bg-ochre hover:bg-ochre-hover text-white text-sm font-semibold shadow-sm transition-colors flex items-center gap-2">
+            <span data-i18n="cta_quote">Minta Penawaran</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-lg text-forest hover:bg-forest/5 border border-forest/10" aria-label="Toggle Menu">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-forest/10 bg-cream px-4 py-4 space-y-2 shadow-lg">
+      <button onclick="navigateTo('beranda'); toggleMobileMenu();" class="block w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-forest hover:bg-forest/5" data-i18n="nav_home">Beranda</button>
+      <button onclick="navigateTo('tentang'); toggleMobileMenu();" class="block w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-forest hover:bg-forest/5" data-i18n="nav_about">Tentang Kami</button>
+      <button onclick="navigateTo('biomassa'); toggleMobileMenu();" class="block w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-forest hover:bg-forest/5" data-i18n="nav_biomass">Biomassa</button>
+      <button onclick="navigateTo('galeri'); toggleMobileMenu();" class="block w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-forest hover:bg-forest/5" data-i18n="nav_gallery">Galeri</button>
+      <button onclick="navigateTo('kontak'); toggleMobileMenu();" class="block w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-forest hover:bg-forest/5" data-i18n="nav_contact">Kontak Kami</button>
+      <div class="pt-3 mt-2 border-t border-forest/10 flex items-center justify-between gap-3">
+        <div class="inline-flex items-center p-1 rounded-lg bg-cream-dark border border-forest/10 font-mono text-xs">
+          <button id="lang-id-mob" onclick="setLanguage('id')" class="px-3 py-1.5 rounded-md bg-forest text-cream font-medium">ID</button>
+          <button id="lang-en-mob" onclick="setLanguage('en')" class="px-3 py-1.5 rounded-md text-ink-muted font-medium">EN</button>
+        </div>
+        <button onclick="navigateTo('kontak'); toggleMobileMenu();" class="flex-1 px-4 py-2.5 rounded-lg bg-ochre text-white text-sm font-semibold text-center" data-i18n="cta_quote">Minta Penawaran</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN CONTENT AREA ===================== -->
+  <main class="flex-1">
+
+    <!-- ==================== PAGE 1: BERANDA ==================== -->
+    <section id="page-beranda" class="spa-page active">
+      <!-- Hero Section -->
+      <div class="relative bg-forest text-cream bg-grid-dark overflow-hidden border-b border-forest-light">
+        <!-- Decorative Radial Warm Glow -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-ochre/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 relative">
+          <div class="grid lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-forest-light/80 border border-ochre/40 text-ochre font-mono text-xs tracking-wider uppercase">
+                <span class="w-2 h-2 rounded-full bg-ochre animate-pulse"></span>
+                <span data-i18n="hero_badge">Pemasok Biomassa Industri & Co-Firing PLTU</span>
+              </div>
+              <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.1] font-medium tracking-tight text-cream" data-i18n="hero_title">
+                Mitra Pasokan Biomassa Berkelanjutan untuk Energi Nasional
+              </h1>
+              <p class="text-base sm:text-lg text-cream/80 max-w-2xl leading-relaxed" data-i18n="hero_subtitle">
+                PT Sinar Energi Utama menghadirkan rantai pasok biomassa terintegrasi—dari pengolahan limbah pertanian lokal hingga pengiriman skala besar ke pembangkit listrik dan pasar ekspor dengan standar mutu teruji laboratorium.
+              </p>
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <button onclick="navigateTo('biomassa')" class="px-6 py-3.5 rounded-lg bg-ochre hover:bg-ochre-hover text-white font-semibold text-sm shadow-lg transition-all flex items-center gap-2">
+                  <span data-i18n="hero_btn_catalog">Lihat Katalog Biomassa</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </button>
+                <button onclick="downloadProfile()" class="px-6 py-3.5 rounded-lg bg-transparent hover:bg-cream/10 text-cream border border-cream/30 font-medium text-sm transition-all flex items-center gap-2">
+                  <svg class="w-4 h-4 text-ochre" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                  <span data-i18n="hero_btn_profile">Unduh Company Profile</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Editorial Industrial Visual Panel (SVG Illustration) -->
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl bg-forest-dark/70 border border-cream/15 p-6 shadow-2xl">
+                <div class="flex items-center justify-between text-xs font-mono text-cream/60 mb-4 pb-3 border-b border-cream/10">
+                  <span>SUPPLY CHAIN TOPOLOGY</span>
+                  <span class="text-ochre">LIVE STATUS: ACTIVE</span>
+                </div>
+                <svg viewBox="0 0 420 260" class="w-full h-auto rounded-lg" role="img" aria-label="Ilustrasi rantai pasok biomassa PT Sinar Energi Utama">
+                  <rect width="420" height="260" rx="8" fill="#102B20"/>
+                  <!-- Subtle topo lines -->
+                  <path d="M0 190 Q110 150 220 185 T420 165 L420 260 L0 260 Z" fill="#183D2E"/>
+                  <path d="M0 215 Q140 185 280 210 T420 195 L420 260 L0 260 Z" fill="#1E4A38"/>
+                  <!-- Nodes & Flow Paths -->
+                  <path d="M75 110 C130 110, 150 80, 210 80 C270 80, 290 120, 345 120" fill="none" stroke="#C48E3F" stroke-width="2" stroke-dasharray="5 4"/>
+                  <path d="M75 160 C135 160, 160 120, 210 120 C260 120, 290 120, 345 120" fill="none" stroke="#F7F6F2" stroke-opacity="0.35" stroke-width="1.5"/>
+                  <!-- Node 1: Hulu / Desa Mitra -->
+                  <circle cx="75" cy="110" r="18" fill="#1E4A38" stroke="#C48E3F" stroke-width="2"/>
+                  <circle cx="75" cy="110" r="6" fill="#C48E3F"/>
+                  <text x="75" y="142" fill="#F7F6F2" font-family="JetBrains Mono" font-size="9" text-anchor="middle">AGRI WASTE</text>
+                  <!-- Node 2: Stockpile -->
+                  <circle cx="75" cy="168" r="12" fill="#1E4A38" stroke="#F7F6F2" stroke-opacity="0.6" stroke-width="1.5"/>
+                  <text x="75" y="192" fill="#F7F6F2" fill-opacity="0.7" font-family="JetBrains Mono" font-size="8" text-anchor="middle">BLORA / SUMATRA</text>
+                  <!-- Node 3: Processing & Lab QC -->
+                  <rect x="176" y="64" width="68" height="44" rx="6" fill="#143326" stroke="#C48E3F" stroke-width="2"/>
+                  <text x="210" y="84" fill="#C48E3F" font-family="JetBrains Mono" font-size="9" font-weight="600" text-anchor="middle">QC &amp; LAB</text>
+                  <text x="210" y="98" fill="#F7F6F2" font-family="JetBrains Mono" font-size="7.5" text-anchor="middle">GAR / TM / ASH</text>
+                  <!-- Node 4: PLTU / Port -->
+                  <circle cx="345" cy="120" r="22" fill="#C48E3F"/>
+                  <path d="M337 126v-10l6-3v13m0-8l7-3v11" stroke="#0D231A" stroke-width="2" fill="none" stroke-linecap="round"/>
+                  <text x="345" y="158" fill="#F7F6F2" font-family="JetBrains Mono" font-size="9" text-anchor="middle">PLTU &amp; PORT</text>
+                  <!-- Top Metadata Bar -->
+                  <text x="20" y="30" fill="#F7F6F2" fill-opacity="0.55" font-family="JetBrains Mono" font-size="9">ORIGIN -> PROCESSING -> CO-FIRING</text>
+                </svg>
+                <div class="grid grid-cols-3 gap-3 mt-4 text-center">
+                  <div class="p-2.5 rounded-lg bg-forest/70 border border-cream/10">
+                    <div class="font-mono text-sm font-semibold text-ochre">GAR 4.000+</div>
+                    <div class="text-[10px] text-cream/65 mt-0.5">kcal/kg avg.</div>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-forest/70 border border-cream/10">
+                    <div class="font-mono text-sm font-semibold text-cream">FOB / CIF</div>
+                    <div class="text-[10px] text-cream/65 mt-0.5">Franco PLTU</div>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-forest/70 border border-cream/10">
+                    <div class="font-mono text-sm font-semibold text-cream">3 Islands</div>
+                    <div class="text-[10px] text-cream/65 mt-0.5">Distribution</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Strip 4 Impact Numbers -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-cream-card rounded-xl p-6 border border-forest/10 shadow-md">
+            <div class="font-mono text-3xl sm:text-4xl font-semibold text-forest">5+</div>
+            <div class="text-sm font-medium text-ink mt-1" data-i18n="stat_1_label">Kontrak Aktif</div>
+            <div class="text-xs text-ink-muted mt-0.5" data-i18n="stat_1_sub">Pemasok co-firing &amp; industri</div>
+          </div>
+          <div class="bg-cream-card rounded-xl p-6 border border-forest/10 shadow-md">
+            <div class="font-mono text-3xl sm:text-4xl font-semibold text-forest">10</div>
+            <div class="text-sm font-medium text-ink mt-1" data-i18n="stat_2_label">Titik Ketersediaan Pasok</div>
+            <div class="text-xs text-ink-muted mt-0.5" data-i18n="stat_2_sub">Stockpile &amp; pelabuhan muat</div>
+          </div>
+          <div class="bg-cream-card rounded-xl p-6 border border-forest/10 shadow-md">
+            <div class="font-mono text-3xl sm:text-4xl font-semibold text-ochre">3</div>
+            <div class="text-sm font-medium text-ink mt-1" data-i18n="stat_3_label">Pulau Jangkauan</div>
+            <div class="text-xs text-ink-muted mt-0.5" data-i18n="stat_3_sub">Jawa, Sumatra, Sulawesi</div>
+          </div>
+          <div class="bg-cream-card rounded-xl p-6 border border-forest/10 shadow-md">
+            <div class="font-mono text-3xl sm:text-4xl font-semibold text-forest">100%</div>
+            <div class="text-sm font-medium text-ink mt-1" data-i18n="stat_4_label">Energi Sirkular</div>
+            <div class="text-xs text-ink-muted mt-0.5" data-i18n="stat_4_sub">Berbasis limbah pertanian &amp; kayu</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Products Section (4 Cards) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="font-mono text-xs uppercase tracking-[0.2em] text-ochre mb-2" data-i18n="home_prod_kicker">Komoditas Utama</div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-medium text-forest" data-i18n="home_prod_title">Sekilas Produk Unggulan</h2>
+          </div>
+          <button onclick="navigateTo('biomassa')" class="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-ochre transition-colors">
+            <span data-i18n="home_prod_all">Lihat Semua Spesifikasi</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </button>
+        </div>
+
+        <div id="home-featured-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Populated dynamically via JS from master biomass catalog -->
+        </div>
+      </div>
+
+      <!-- Partners & B2B Clients Strip -->
+      <div class="bg-cream-dark border-y border-forest/10 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <div class="font-mono text-xs uppercase tracking-[0.2em] text-ochre mb-2" data-i18n="partners_kicker">Kepercayaan Industri</div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-medium text-forest" data-i18n="partners_title">Mitra &amp; Klien B2B Strategis</h2>
+            <p class="text-sm text-ink-muted mt-2" data-i18n="partners_desc">Mendukung program co-firing nasional, industri pengolahan, serta jaringan ekspor energi terbarukan.</p>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-cream-card rounded-xl p-6 border border-forest/10 flex flex-col items-center justify-center text-center">
+              <div class="font-serif font-semibold text-lg text-forest">PLN EPI</div>
+              <div class="text-xs font-mono text-ink-muted mt-1">Energi Primer Indonesia</div>
+            </div>
+            <div class="bg-cream-card rounded-xl p-6 border border-forest/10 flex flex-col items-center justify-center text-center">
+              <div class="font-serif font-semibold text-lg text-forest">PLTU Co-Firing</div>
+              <div class="text-xs font-mono text-ink-muted mt-1">Jawa, Sumatra &amp; Sulawesi</div>
+            </div>
+            <div class="bg-cream-card rounded-xl p-6 border border-forest/10 flex flex-col items-center justify-center text-center">
+              <div class="font-serif font-semibold text-lg text-forest">Cahaya Bio Energi</div>
+              <div class="text-xs font-mono text-ink-muted mt-1">Entitas Grup / Afiliasi</div>
+            </div>
+            <div class="bg-cream-card rounded-xl p-6 border border-forest/10 flex flex-col items-center justify-center text-center">
+              <div class="font-serif font-semibold text-lg text-forest">Export Buyers</div>
+              <div class="text-xs font-mono text-ink-muted mt-1">FOB / CIF Regional Asia</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: BIOMASSA ==================== -->
+    <section id="page-biomassa" class="spa-page">
+      <div class="bg-forest text-cream bg-grid-dark py-14 border-b border-forest-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="font-mono text-xs uppercase tracking-[0.2em] text-ochre mb-2" data-i18n="bio_kicker">Katalog &amp; Spesifikasi Teknis</div>
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium" data-i18n="bio_title">Komoditas Biomassa &amp; Peta Pasokan</h1>
+          <p class="text-cream/80 mt-3 max-w-2xl text-sm sm:text-base" data-i18n="bio_subtitle">
+            Data spesifikasi standar meliputi Nilai Kalori (GAR), Total Moisture (TM), Ash Content, serta estimasi kapasitas pasok bulanan untuk kebutuhan pengadaan B2B.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Commodity Filter Tabs -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6 border-b border-forest/10" id="biomass-filters">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Biomass Product Cards Grid -->
+        <div id="biomass-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Interactive Supply Availability & Distribution Section -->
+        <div class="bg-cream-card rounded-2xl border border-forest/15 p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 pb-6 border-b border-forest/10">
+            <div>
+              <div class="font-mono text-xs uppercase tracking-[0.2em] text-ochre mb-1" data-i18n="dist_kicker">Jaringan Distribusi</div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-medium text-forest" data-i18n="dist_title">Ketersediaan Pasok &amp; Titik Kontrak Aktif</h2>
+              <p class="text-sm text-ink-muted mt-1" data-i18n="dist_subtitle">Pilih wilayah pulau untuk melihat titik PLTU tujuan, pelabuhan muat, jenis komoditas, GAR, dan volume.</p>
+            </div>
+            <!-- Region Tabs -->
+            <div class="inline-flex p-1 rounded-xl bg-cream-dark border border-forest/10 shrink-0" role="tablist">
+              <button onclick="filterRegion('jawa')" data-region="jawa" class="region-tab px-4 py-2 rounded-lg text-sm font-semibold bg-forest text-cream transition-all">Jawa</button>
+              <button onclick="filterRegion('sumatra')" data-region="sumatra" class="region-tab px-4 py-2 rounded-lg text-sm font-semibold text-ink-muted hover:text-forest transition-all">Sumatra</button>
+              <button onclick="filterRegion('sulawesi')" data-region="sulawesi" class="region-tab px-4 py-2 rounded-lg text-sm font-semibold text-ink-muted hover:text-forest transition-all">Sulawesi</button>
+            </div>
+          </div>
+
+          <!-- Region Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-forest/15 text-[11px] font-mono uppercase tracking-wider text-ink-muted">
+                  <th class="py-3 px-4" data-i18n="tbl_location">Titik Lokasi / Tujuan</th>
+                  <th class="py-3 px-4" data-i18n="tbl_type">Status</th>
+                  <th class="py-3 px-4" data-i18n="tbl_commodity">Komoditas</th>
+                  <th class="py-3 px-4">GAR (kcal/kg)</th>
+                  <th class="py-3 px-4" data-i18n="tbl_volume">Est. Volume / Bulan</th>
+                </tr>
+              </thead>
+              <tbody id="distribution-tbody" class="divide-y divide-forest/10 text-sm">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: TENTANG KAMI ==================== -->
+    <section id="page-tentang" class="spa-page">
+      <div class="bg-forest text-cream bg-grid-dark py-14 border-b border-forest-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="font-mono text-xs uppercase tracking-[0.2em] text-ochre mb-2" data-i18n="about_kicker">Profil Perusahaan &amp; ESG</div>
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium" data-i18n="about_title">Membangun Rantai Pasok Energi Bersih Indonesia</h1>
+          <p class="text-cream/80 mt-3 max-w-2xl text-sm sm:text-base" data-i18n="about_subtitle">
+            Berkomitmen menghadirkan biomassa berkualitas tinggi dari sumber berkelanjutan dengan tata kelola yang transparan dan berdampak bagi masyarakat desa.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+        <!-- Company Profile & Group Structure -->
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-7 space-y-5">
+            <h2 class="font-serif text-3xl font-medium text-forest" data-i18n="about_profile_heading">PT Sinar Energi Utama</h2>
+            <p class="text-ink-muted leading-relaxed" data-i18n="about_profile_p1">
+              PT Sinar Energi Utama adalah perusahaan pengadaan, pengolahan, dan distribusi biomassa energi yang berfokus pada pemenuhan kebutuhan co-firing Pembangkit Listrik Tenaga Uap (PLTU), boiler industri, serta pasar ekspor energi terbarukan.
+            </p>
+            <p class="text-ink-muted leading-relaxed" data-i18n="about_profile_p2">
+              Untuk memperkuat kapasitas suplai, keandalan logistik, dan fleksibilitas pendanaan proyek, kami beroperasi secara sinergis bersama entitas grup/afiliasi <strong>PT Cahaya Bio Energi Utama</strong>. Kolaborasi ini memastikan kontinuitas pasokan dari Jawa, Sumatra, hingga Sulawesi dengan standar pengawasan mutu (Quality Control) yang ketat.
+            </p>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="bg-cream-card rounded-2xl p-6 border border-forest/15 shadow-sm space-y-4">
+              <div class="font-mono text-xs uppercase tracking-wider text-ochre" data-i18n="about_group_label">Struktur &amp; Sinergi Grup</div>
+              <div class="p-4 rounded-xl bg-cream border border-forest/10">
+                <div class="font-semibold text-forest">PT Sinar Energi Utama</div>
+                <div class="text-xs text-ink-muted mt-1" data-i18n="about_seu_role">Pemasok Utama, Kemitraan PLTU / PLN EPI &amp; Pengembangan Biochar</div>
+              </div>
+              <div class="p-4 rounded-xl bg-cream border border-forest/10">
+                <div class="font-semibold text-forest">PT Cahaya Bio Energi Utama</div>
+                <div class="text-xs text-ink-muted mt-1" data-i18n="about_cbeu_role">Entitas Afiliasi Penguatan Pengadaan, Agregasi &amp; Distribusi</div>
+              </div>
+              <button onclick="downloadProfile()" class="w-full py-3 rounded-lg bg-forest hover:bg-forest-light text-cream text-sm font-semibold transition-colors flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 text-ochre" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span data-i18n="hero_btn_profile">Unduh Company Profile (PDF)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Business Pillars -->
+        <div>
+          <div class="font-mono text-xs uppercase tracking-[0.2em] text-ochre mb-2" data-i18n="pillars_kicker">Fokus Strategis</div>
+          <h2 class="font-serif text-3xl font-medium text-forest mb-8" data-i18n="pillars_title">3 Pilar Bisnis Utama</h2>
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-cream-card rounded-2xl p-7 border border-forest/10 hover:border-ochre/50 transition-colors shadow-sm">
+              <div class="w-11 h-11 rounded-lg bg-forest text-ochre flex items-center justify-center font-mono font-semibold mb-5">01</div>
+              <h3 class="font-serif text-xl font-medium text-forest mb-3" data-i18n="pillar_1_title">Pengadaan &amp; Suplai Biomassa</h3>
+              <p class="text-sm text-ink-muted leading-relaxed" data-i18n="pillar_1_desc">Penyediaan cangkang sawit, woodchip, wood pellet, sawdust, sekam padi, dan cacahan jagung secara kontinu untuk program co-firing PLTU dan industri dengan skema FOB, CIF, atau Franco lokasi.</p>
+            </div>
+            <div class="bg-cream-card rounded-2xl p-7 border border-forest/10 hover:border-ochre/50 transition-colors shadow-sm">
+              <div class="w-11 h-11 rounded-lg bg-forest text-ochre flex items-center justify-center font-mono font-semibold mb-5">02</div>
+              <h3 class="font-serif text-xl font-medium text-forest mb-3" data-i18n="pillar_2_title">Pengembangan Biochar &amp; Carbon Credit</h3>
+              <p class="text-sm text-ink-muted leading-relaxed" data-i18n="pillar_2_desc">Inisiatif pirolisis limbah bonggol jagung di Blora, Jawa Tengah bersama desa mitra untuk menghasilkan arang/biochar bernilai tinggi sekaligus membuka potensi proyek kredit karbon berkelanjutan.</p>
+            </div>
+            <div class="bg-cream-card rounded-2xl p-7 border border-forest/10 hover:border-ochre/50 transition-colors shadow-sm">
+              <div class="w-11 h-11 rounded-lg bg-forest text-ochre flex items-center justify-center font-mono font-semibold mb-5">03</div>
+              <h3 class="font-serif text-xl font-medium text-forest mb-3" data-i18n="pillar_3_title">Riset &amp; Pengembangan (R&amp;D)</h3>
+              <p class="text-sm text-ink-muted leading-relaxed" data-i18n="pillar_3_desc">Optimasi efisiensi mesin shredder dan dryer untuk menekan kadar air biomassa serta riset pemanfaatan tanaman energi masa depan seperti sorgum guna menjamin ketahanan bahan baku.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ESG / Sustainability Banner -->
+        <div class="rounded-2xl bg-forest text-cream p-8 sm:p-10 border border-forest-light bg-grid-dark">
+          <div class="grid md:grid-cols-12 gap-8 items-center">
+            <div class="md:col-span-8 space-y-3">
+              <div class="font-mono text-xs uppercase tracking-[0.2em] text-ochre" data-i18n="esg_kicker">Komitmen Keberlanjutan (ESG)</div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-medium" data-i18n="esg_title">Mengubah Limbah Pertanian Menjadi Ekonomi Sirkular</h3>
+              <p class="text-sm text-cream/80 leading-relaxed" data-i18n="esg_desc">
+                Setiap ton biomassa yang kami suplai mengurangi timbunan limbah pertanian yang sebelumnya dibakar terbuka, menciptakan pendapatan tambahan bagi kelompok tani lokal, serta membantu menurunkan jejak emisi karbon pada sektor ketenagalistrikan nasional.
+              </p>
+            </div>
+            <div class="md:col-span-4 flex md:justify-end">
+              <button onclick="navigateTo('kontak')" class="px-6 py-3.5 rounded-lg bg-ochre hover:bg-ochre-hover text-white font-semibold text-sm transition-colors">
+                <span data-i18n="esg_btn">Diskusikan Kemitraan ESG</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: GALERI ==================== -->
+    <section id="page-galeri" class="spa-page">
+      <div class="bg-forest text-cream bg-grid-dark py-14 border-b border-forest-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="font-mono text-xs uppercase tracking-[0.2em] text-ochre mb-2" data-i18n="gal_kicker">Dokumentasi Lapangan</div>
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium" data-i18n="gal_title">Galeri Operasional &amp; Logistik</h1>
+          <p class="text-cream/80 mt-3 max-w-2xl text-sm sm:text-base" data-i18n="gal_subtitle">
+            Transparansi proses dari pengolahan bahan baku, uji laboratorium mutu, hingga pengelolaan stockpile dan pemuatan armada.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Category Filters -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-8 border-b border-forest/10" id="gallery-filters">
+          <button onclick="filterGallery('semua')" data-gal="semua" class="gal-tab px-4 py-2 rounded-lg text-sm font-semibold bg-forest text-cream whitespace-nowrap transition-all" data-i18n="gal_all">Semua</button>
+          <button onclick="filterGallery('produksi')" data-gal="produksi" class="gal-tab px-4 py-2 rounded-lg text-sm font-semibold bg-cream-dark text-ink-muted hover:text-forest whitespace-nowrap transition-all" data-i18n="gal_prod">Produksi &amp; Pengolahan</button>
+          <button onclick="filterGallery('qc')" data-gal="qc" class="gal-tab px-4 py-2 rounded-lg text-sm font-semibold bg-cream-dark text-ink-muted hover:text-forest whitespace-nowrap transition-all" data-i18n="gal_qc">Quality Control</button>
+          <button onclick="filterGallery('logistik')" data-gal="logistik" class="gal-tab px-4 py-2 rounded-lg text-sm font-semibold bg-cream-dark text-ink-muted hover:text-forest whitespace-nowrap transition-all" data-i18n="gal_log">Stockpile &amp; Logistik</button>
+        </div>
+
+        <!-- 3-Column Gallery Grid -->
+        <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically via JS with clean industrial SVGs -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: KONTAK KAMI ==================== -->
+    <section id="page-kontak" class="spa-page">
+      <div class="bg-forest text-cream bg-grid-dark py-14 border-b border-forest-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="font-mono text-xs uppercase tracking-[0.2em] text-ochre mb-2" data-i18n="cnt_kicker">Pengadaan B2B</div>
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium" data-i18n="cnt_title">Hubungi Tim Pengadaan Kami</h1>
+          <p class="text-cream/80 mt-3 max-w-2xl text-sm sm:text-base" data-i18n="cnt_subtitle">
+            Kirimkan kebutuhan spesifikasi, volume bulanan, dan skema pengiriman melalui formulir RFQ untuk mendapatkan penawaran harga terbaik.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <!-- Left Column: RFQ Form -->
+          <div class="lg:col-span-7 bg-cream-card rounded-2xl p-6 sm:p-8 border border-forest/15 shadow-sm">
+            <h2 class="font-serif text-2xl font-medium text-forest mb-1" data-i18n="rfq_heading">Form Request for Quotation (RFQ)</h2>
+            <p class="text-sm text-ink-muted mb-6" data-i18n="rfq_sub">Tim komersial kami akan merespons dalam waktu maksimal 1x24 jam kerja.</p>
+
+            <form id="rfq-form" onsubmit="handleRFQSubmit(event)" class="space-y-5" novalidate>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-mono uppercase tracking-wider text-forest mb-1.5" for="rfq-name" data-i18n="lbl_name">Nama Lengkap *</label>
+                  <input id="rfq-name" type="text" required placeholder="Budi Santoso" class="w-full px-4 py-2.5 rounded-lg bg-cream border border-forest/20 focus:border-ochre focus:ring-2 focus:ring-ochre/20 outline-none text-sm transition-all" />
+                </div>
+                <div>
+                  <label class="block text-xs font-mono uppercase tracking-wider text-forest mb-1.5" for="rfq-company" data-i18n="lbl_company">Nama Perusahaan *</label>
+                  <input id="rfq-company" type="text" required placeholder="PT Energi Nusantara" class="w-full px-4 py-2.5 rounded-lg bg-cream border border-forest/20 focus:border-ochre focus:ring-2 focus:ring-ochre/20 outline-none text-sm transition-all" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-mono uppercase tracking-wider text-forest mb-1.5" for="rfq-email" data-i18n="lbl_email">Email Bisnis *</label>
+                  <input id="rfq-email" type="email" required placeholder="procurement@perusahaan.co.id" class="w-full px-4 py-2.5 rounded-lg bg-cream border border-forest/20 focus:border-ochre focus:ring-2 focus:ring-ochre/20 outline-none text-sm transition-all" />
+                </div>
+                <div>
+                  <label class="block text-xs font-mono uppercase tracking-wider text-forest mb-1.5" for="rfq-wa" data-i18n="lbl_wa">Nomor WhatsApp *</label>
+                  <input id="rfq-wa" type="tel" required placeholder="+62 812 xxxx xxxx" class="w-full px-4 py-2.5 rounded-lg bg-cream border border-forest/20 focus:border-ochre focus:ring-2 focus:ring-ochre/20 outline-none text-sm transition-all" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-xs font-mono uppercase tracking-wider text-forest mb-1.5" for="rfq-commodity" data-i18n="lbl_commodity">Komoditas *</label>
+                  <select id="rfq-commodity" required class="w-full px-3 py-2.5 rounded-lg bg-cream border border-forest/20 focus:border-ochre focus:ring-2 focus:ring-ochre/20 outline-none text-sm">
+                    <option value="">-- Pilih --</option>
+                    <option value="Cangkang Sawit">Cangkang Sawit</option>
+                    <option value="Woodchip">Woodchip</option>
+                    <option value="Wood Pellet">Wood Pellet</option>
+                    <option value="Sawdust">Sawdust</option>
+                    <option value="Sekam Padi">Sekam Padi</option>
+                    <option value="Cacahan Jagung">Cacahan Jagung</option>
+                    <option value="Arang / Biochar">Arang / Biochar</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-mono uppercase tracking-wider text-forest mb-1.5" for="rfq-volume" data-i18n="lbl_volume">Est. Volume (ton/bln)</label>
+                  <input id="rfq-volume" type="number" min="50" placeholder="1000" class="w-full px-4 py-2.5 rounded-lg bg-cream border border-forest/20 focus:border-ochre focus:ring-2 focus:ring-ochre/20 outline-none text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-mono uppercase tracking-wider text-forest mb-1.5" for="rfq-scheme" data-i18n="lbl_scheme">Skema Kirim</label>
+                  <select id="rfq-scheme" class="w-full px-3 py-2.5 rounded-lg bg-cream border border-forest/20 focus:border-ochre focus:ring-2 focus:ring-ochre/20 outline-none text-sm">
+                    <option value="FOB">FOB (Free On Board)</option>
+                    <option value="CIF">CIF (Cost, Insurance &amp; Freight)</option>
+                    <option value="Franco Lokasi">Franco Lokasi / PLTU</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-mono uppercase tracking-wider text-forest mb-1.5" for="rfq-message" data-i18n="lbl_message">Pesan / Pelabuhan Tujuan</label>
+                <textarea id="rfq-message" rows="4" placeholder="Sebutkan target nilai kalori (GAR), batas moisture/ash, atau lokasi pelabuhan/gudang tujuan..." class="w-full px-4 py-2.5 rounded-lg bg-cream border border-forest/20 focus:border-ochre focus:ring-2 focus:ring-ochre/20 outline-none text-sm resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-forest hover:bg-forest-light text-cream font-semibold text-sm shadow-md transition-colors flex items-center justify-center gap-2">
+                <span data-i18n="btn_submit_rfq">Kirim Permintaan Penawaran</span>
+                <svg class="w-4 h-4 text-ochre" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right Column: Direct Contact & Map -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-forest text-cream rounded-2xl p-6 sm:p-8 shadow-md space-y-5">
+              <div>
+                <div class="font-mono text-xs uppercase tracking-[0.2em] text-ochre mb-1" data-i18n="direct_kicker">Komunikasi Cepat</div>
+                <h3 class="font-serif text-2xl font-medium" data-i18n="direct_title">Kontak Langsung</h3>
+              </div>
+
+              <a href="https://wa.me/6281234567890?text=Halo%20Tim%20Pengadaan%20PT%20Sinar%20Energi%20Utama,%20saya%20ingin%20meminta%20penawaran%20biomassa." target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1FB858] text-[#0D231A] font-semibold text-sm flex items-center justify-center gap-2.5 transition-colors shadow-sm">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                <span data-i18n="btn_wa_chat">Chat WhatsApp Tim Pengadaan</span>
+              </a>
+
+              <div class="space-y-3 pt-2 border-t border-cream/15 text-sm">
+                <div class="flex items-start gap-3">
+                  <svg class="w-4 h-4 text-ochre mt-1 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                  <div>
+                    <div class="text-xs font-mono text-cream/60">EMAIL RESMI</div>
+                    <div class="font-medium">info@sinarenergiutama.co.id</div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <svg class="w-4 h-4 text-ochre mt-1 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                  <div>
+                    <div class="text-xs font-mono text-cream/60">TELEPON</div>
+                    <div class="font-medium font-mono">+62 21 5550 1234</div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <svg class="w-4 h-4 text-ochre mt-1 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <div>
+                    <div class="text-xs font-mono text-cream/60" data-i18n="lbl_hours">JAM OPERASIONAL</div>
+                    <div class="font-medium" data-i18n="val_hours">Senin – Jumat, 08:30 – 17:00 WIB</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Location Map Embed -->
+            <div class="bg-cream-card rounded-2xl overflow-hidden border border-forest/15 shadow-sm">
+              <div class="px-5 py-3 border-b border-forest/10 flex items-center justify-between">
+                <span class="text-xs font-mono uppercase tracking-wider text-forest">Kantor Pusat &amp; Operasional</span>
+                <span class="text-[11px] text-ink-muted">Jakarta, Indonesia</span>
+              </div>
+              <iframe
+                title="Peta Lokasi Kantor PT Sinar Energi Utama"
+                class="w-full h-56 border-0 grayscale-[25%] contrast-[1.05]"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=106.78%2C-6.25%2C106.86%2C-6.18&amp;layer=mapnik">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-forest-dark text-cream/85 border-t border-forest-light mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid md:grid-cols-12 gap-8 pb-10 border-b border-cream/10">
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-forest-light flex items-center justify-center border border-ochre/40">
+              <span class="font-serif font-bold text-ochre">SEU</span>
+            </div>
+            <div>
+              <div class="font-serif text-lg font-medium text-cream">PT Sinar Energi Utama</div>
+              <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-cream/55">sinarenergiutama.co.id</div>
+            </div>
+          </div>
+          <p class="text-sm text-cream/65 max-w-sm leading-relaxed" data-i18n="footer_desc">
+            Mitra pasokan biomassa berkelanjutan untuk co-firing PLTU, industri energi, pengembangan biochar, dan ekspor regional.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-2">
+          <div class="text-xs font-mono uppercase tracking-wider text-ochre mb-3" data-i18n="footer_nav">Navigasi</div>
+          <ul class="space-y-1.5 text-sm">
+            <li><button onclick="navigateTo('beranda')" class="hover:text-ochre transition-colors" data-i18n="nav_home">Beranda</button></li>
+            <li><button onclick="navigateTo('tentang')" class="hover:text-ochre transition-colors" data-i18n="nav_about">Tentang Kami</button></li>
+            <li><button onclick="navigateTo('biomassa')" class="hover:text-ochre transition-colors" data-i18n="nav_biomass">Biomassa</button></li>
+            <li><button onclick="navigateTo('galeri')" class="hover:text-ochre transition-colors" data-i18n="nav_gallery">Galeri</button></li>
+            <li><button onclick="navigateTo('kontak')" class="hover:text-ochre transition-colors" data-i18n="nav_contact">Kontak Kami</button></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-2 text-sm">
+          <div class="text-xs font-mono uppercase tracking-wider text-ochre mb-3" data-i18n="footer_contact">Kontak</div>
+          <p class="text-cream/70">Jakarta Selatan, DKI Jakarta, Indonesia</p>
+          <p class="font-mono text-cream/85">info@sinarenergiutama.co.id</p>
+          <p class="font-mono text-cream/85">WhatsApp: +62 812 3456 7890</p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/50 font-mono">
+        <span>&copy; 2026 PT Sinar Energi Utama. All rights reserved.</span>
+        <span>Energi Sirkular &amp; Biomassa Indonesia</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== SPEC DETAIL MODAL ===================== -->
+  <div id="spec-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 backdrop-blur-modal" onclick="closeSpecModal(event)">
+    <div class="bg-cream-card rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-forest/15" onclick="event.stopPropagation()">
+      <div class="bg-forest text-cream px-6 py-4 flex items-center justify-between">
+        <div>
+          <div class="text-[10px] font-mono uppercase tracking-widest text-ochre" id="modal-cat">KOMODITAS</div>
+          <h3 class="font-serif text-2xl font-medium" id="modal-title">Judul Produk</h3>
+        </div>
+        <button onclick="closeSpecModal()" class="p-2 rounded-lg hover:bg-cream/10 text-cream" aria-label="Close Modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-5">
+        <p class="text-sm text-ink-muted leading-relaxed" id="modal-desc"></p>
+        <div class="rounded-xl border border-forest/15 overflow-hidden">
+          <table class="w-full text-sm">
+            <tbody id="modal-specs" class="divide-y divide-forest/10"></tbody>
+          </table>
+        </div>
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button onclick="closeSpecModal()" class="px-4 py-2 rounded-lg text-sm font-medium text-ink-muted hover:text-forest">Tutup</button>
+          <button id="modal-rfq-btn" onclick="goToRFQFromModal()" class="px-5 py-2.5 rounded-lg bg-ochre hover:bg-ochre-hover text-white text-sm font-semibold transition-colors">
+            Minta Penawaran Komoditas Ini
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== GALLERY LIGHTBOX MODAL ===================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 backdrop-blur-modal" onclick="closeLightbox(event)">
+    <div class="bg-forest-dark rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-cream/15" onclick="event.stopPropagation()">
+      <div id="lightbox-media" class="w-full bg-forest"></div>
+      <div class="p-6 text-cream flex items-start justify-between gap-4">
+        <div>
+          <div class="text-xs font-mono text-ochre uppercase tracking-wider" id="lightbox-meta">LOKASI • TAHUN</div>
+          <h3 class="font-serif text-2xl font-medium mt-1" id="lightbox-title">Judul Dokumentasi</h3>
+          <p class="text-sm text-cream/75 mt-2" id="lightbox-desc"></p>
+        </div>
+        <button onclick="closeLightbox()" class="p-2 rounded-lg bg-cream/10 hover:bg-cream/20 text-cream shrink-0" aria-label="Close Lightbox">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST NOTIFICATION ===================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden max-w-sm bg-forest text-cream border border-ochre/50 rounded-xl px-5 py-4 shadow-2xl flex items-start gap-3 transition-all">
+    <svg class="w-5 h-5 text-ochre shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+    <div>
+      <div id="toast-title" class="text-sm font-semibold text-cream">Berhasil</div>
+      <div id="toast-msg" class="text-xs text-cream/80 mt-0.5">Pesan notifikasi.</div>
+    </div>
+  </div>
+
+  <!-- ===================== APPLICATION SCRIPT ===================== -->
+  <script>
+    // ---------- MASTER DATA ----------
+    const BIOMASS_PRODUCTS = [
+      {
+        id: 'cangkang-sawit',
+        name: 'Cangkang Sawit (PKS)',
+        category: 'Cangkang Sawit',
+        featured: true,
+        gar: '3.800 – 4.200 kcal/kg',
+        tm: '15 – 22% (ar)',
+        ash: '2 – 4%',
+        sulfur: '< 0.1%',
+        capacity: '2.000+ ton/bln',
+        scheme: 'FOB / CIF / Franco',
+        origin: 'Sumatra & Sulawesi',
+        desc: 'Palm Kernel Shell (PKS) kualitas industri dengan nilai kalori tinggi dan kadar abu rendah. Cocok untuk co-firing PLTU maupun boiler industri serta permintaan ekspor.'
+      },
+      {
+        id: 'woodchip',
+        name: 'Woodchip',
+        category: 'Woodchip',
+        featured: true,
+        gar: '3.000 – 3.500 kcal/kg',
+        tm: '25 – 35% (ar)',
+        ash: '1.5 – 3%',
+        sulfur: '< 0.08%',
+        capacity: '1.500+ ton/bln',
+        scheme: 'FOB / Franco PLTU',
+        origin: 'Jawa Tengah & Jawa Timur',
+        desc: 'Cacahan kayu terstandarisasi ukuran 2–5 cm dari sumber legal dan berkelanjutan. Ideal untuk pencampuran bahan bakar co-firing PLTU.'
+      },
+      {
+        id: 'biochar',
+        name: 'Arang Jagung / Biochar',
+        category: 'Arang/Biochar',
+        featured: true,
+        gar: '5.500 – 6.200 kcal/kg',
+        tm: '8 – 12% (ar)',
+        ash: '5 – 9%',
+        sulfur: '< 0.1%',
+        capacity: '300 – 500 ton/bln',
+        scheme: 'FOB / Franco Lokasi',
+        origin: 'Blora, Jawa Tengah',
+        desc: 'Biochar hasil pirolisis bonggol jagung dari program pemberdayaan desa mitra. Memiliki kadar karbon tinggi untuk energi maupun proyek carbon credit.'
+      },
+      {
+        id: 'sawdust',
+        name: 'Sawdust (Serbuk Kayu)',
+        category: 'Sawdust',
+        featured: true,
+        gar: '3.200 – 3.600 kcal/kg',
+        tm: '20 – 30% (ar)',
+        ash: '1 – 2.5%',
+        sulfur: '< 0.05%',
+        capacity: '1.000+ ton/bln',
+        scheme: 'Franco PLTU / Gudang',
+        origin: 'Jawa & Sumatra',
+        desc: 'Serbuk gergaji industri kayu yang bersih dan bebas kontaminan logam, cocok untuk kebutuhan co-firing langsung maupun bahan baku pelet.'
+      },
+      {
+        id: 'wood-pellet',
+        name: 'Wood Pellet',
+        category: 'Wood Pellet',
+        featured: false,
+        gar: '4.100 – 4.500 kcal/kg',
+        tm: '8 – 12% (ar)',
+        ash: '< 2%',
+        sulfur: '< 0.05%',
+        capacity: '800+ ton/bln',
+        scheme: 'FOB / CIF / Franco',
+        origin: 'Jawa Tengah',
+        desc: 'Pelet kayu padat berdiameter 6–8 mm dengan efisiensi pembakaran tinggi dan kadar air sangat rendah untuk industri & ekspor.'
+      },
+      {
+        id: 'sekam-padi',
+        name: 'Sekam Padi',
+        category: 'Sekam Padi',
+        featured: false,
+        gar: '2.900 – 3.200 kcal/kg',
+        tm: '10 – 15% (ar)',
+        ash: '15 – 20%',
+        sulfur: '< 0.1%',
+        capacity: '1.200+ ton/bln',
+        scheme: 'Franco Lokasi',
+        origin: 'Jawa Barat & Jawa Tengah',
+        desc: 'Limbah penggilingan padi melimpah dengan suplai musiman stabil untuk bahan bakar boiler industri makanan, tekstil, dan co-firing.'
+      },
+      {
+        id: 'cacahan-jagung',
+        name: 'Cacahan Bonggol Jagung',
+        category: 'Cacahan Jagung',
+        featured: false,
+        gar: '3.300 – 3.700 kcal/kg',
+        tm: '15 – 22% (ar)',
+        ash: '2 – 4%',
+        sulfur: '< 0.08%',
+        capacity: '600 – 1.000 ton/bln',
+        scheme: 'Franco PLTU / Gudang',
+        origin: 'Blora & Jawa Timur',
+        desc: 'Limbah bonggol jagung kering hasil pencacahan mekanis (shredder) sebagai alternatif biomassa berkalori baik di wilayah Jawa.'
+      }
+    ];
+
+    const DISTRIBUTION_DATA = {
+      jawa: [
+        { location: 'PLTU Tanjung Awar-Awar', type: 'Kontrak Aktif', commodity: 'Sawdust / Woodchip', gar: '3.100 – 3.500', volume: '1.000 ton' },
+        { location: 'PLTU Indramayu', type: 'Kontrak Aktif', commodity: 'Woodchip / Sekam Padi', gar: '3.000 – 3.400', volume: '800 ton' },
+        { location: 'PLTU Suralaya', type: 'Ketersediaan Pasok', commodity: 'Sawdust / PKS', gar: '3.400 – 4.000', volume: '1.200 ton' },
+        { location: 'PLTU Rembang', type: 'Kontrak Aktif', commodity: 'Cacahan Jagung / Woodchip', gar: '3.200 – 3.600', volume: '750 ton' },
+        { location: 'PLTU Lontar', type: 'Ketersediaan Pasok', commodity: 'Woodchip / Wood Pellet', gar: '3.300 – 4.200', volume: '600 ton' }
+      ],
+      sumatra: [
+        { location: 'PLTU Teluk Sirih', type: 'Kontrak Aktif', commodity: 'Cangkang Sawit (PKS)', gar: '3.800 – 4.100', volume: '1.000 ton' },
+        { location: 'Pelabuhan Pulau Baai, Bengkulu', type: 'Titik Muat / Ekspor', commodity: 'Cangkang Sawit (FOB)', gar: '3.900 – 4.200', volume: '2.000 ton' }
+      ],
+      sulawesi: [
+        { location: 'PLTU Barru / Lampoko', type: 'Kontrak Aktif', commodity: 'Cangkang Sawit / Woodchip', gar: '3.600 – 4.000', volume: '900 ton' }
+      ]
+    };
+
+    const GALLERY_ITEMS = [
+      {
+        id: 1,
+        cat: 'produksi',
+        title: 'Pengolahan & Pirolisis Biochar Bonggol Jagung',
+        meta: 'Blora, Jawa Tengah • 2026',
+        desc: 'Proses pengeringan dan pengarangan bonggol jagung bersama desa mitra untuk menghasilkan biochar berkalori tinggi dan program carbon credit.',
+        svgType: 'pyrolysis'
+      },
+      {
+        id: 2,
+        cat: 'produksi',
+        title: 'Pencacahan Mekanis (Shredder) Biomassa',
+        meta: 'Jawa Tengah • 2026',
+        desc: 'Standarisasi ukuran partikel woodchip dan bonggol jagung sesuai spesifikasi teknis hopper pembangkit co-firing.',
+        svgType: 'shredder'
+      },
+      {
+        id: 3,
+        cat: 'qc',
+        title: 'Sampling & Uji Laboratorium Nilai Kalori (GAR)',
+        meta: 'Fasilitas QC Internal • 2026',
+        desc: 'Pengujian rutin Total Moisture, Ash Content, dan GCV/GAR sebelum armada pengiriman diberangkatkan ke PLTU tujuan.',
+        svgType: 'lab'
+      },
+      {
+        id: 4,
+        cat: 'logistik',
+        title: 'Stockpile Cangkang Sawit & Penimbangan',
+        meta: 'Bengkulu (Pulau Baai) • 2026',
+        desc: 'Area penyimpanan beratap dan proses penimbangan jembatan timbang guna menjaga konsistensi kadar air dan akurasi tonase.',
+        svgType: 'stockpile'
+      },
+      {
+        id: 5,
+        cat: 'logistik',
+        title: 'Pemuatan Armada Dump Truck Menuju PLTU',
+        meta: 'Jawa Barat & Banten • 2026',
+        desc: 'Distribusi terjadwal menuju titik kontrak aktif dengan pemantauan surat jalan dan segel kualitas.',
+        svgType: 'logistics'
+      },
+      {
+        id: 6,
+        cat: 'qc',
+        title: 'Inspeksi Kadar Air & Kebersihan Bahan Baku',
+        meta: 'Sulawesi Selatan • 2026',
+        desc: 'Pemeriksaan visual dan alat ukur moisture meter pada material sebelum pemuatan menuju PLTU Barru.',
+        svgType: 'moisture'
+      }
+    ];
+
+    // ---------- I18N DICTIONARY ----------
+    const I18N = {
+      id: {
+        nav_home: 'Beranda', nav_about: 'Tentang Kami', nav_biomass: 'Biomassa', nav_gallery: 'Galeri', nav_contact: 'Kontak Kami',
+        cta_quote: 'Minta Penawaran',
+        hero_badge: 'Pemasok Biomassa Industri & Co-Firing PLTU',
+        hero_title: 'Mitra Pasokan Biomassa Berkelanjutan untuk Energi Nasional',
+        hero_subtitle: 'PT Sinar Energi Utama menghadirkan rantai pasok biomassa terintegrasi—dari pengolahan limbah pertanian lokal hingga pengiriman skala besar ke pembangkit listrik dan pasar ekspor dengan standar mutu teruji laboratorium.',
+        hero_btn_catalog: 'Lihat Katalog Biomassa',
+        hero_btn_profile: 'Unduh Company Profile',
+        stat_1_label: 'Kontrak Aktif', stat_1_sub: 'Pemasok co-firing & industri',
+        stat_2_label: 'Titik Ketersediaan Pasok', stat_2_sub: 'Stockpile & pelabuhan muat',
+        stat_3_label: 'Pulau Jangkauan', stat_3_sub: 'Jawa, Sumatra, Sulawesi',
+        stat_4_label: 'Energi Sirkular', stat_4_sub: 'Berbasis limbah pertanian & kayu',
+        home_prod_kicker: 'Komoditas Utama', home_prod_title: 'Sekilas Produk Unggulan', home_prod_all: 'Lihat Semua Spesifikasi',
+        partners_kicker: 'Kepercayaan Industri', partners_title: 'Mitra & Klien B2B Strategis',
+        partners_desc: 'Mendukung program co-firing nasional, industri pengolahan, serta jaringan ekspor energi terbarukan.',
+        bio_kicker: 'Katalog & Spesifikasi Teknis', bio_title: 'Komoditas Biomassa & Peta Pasokan',
+        bio_subtitle: 'Data spesifikasi standar meliputi Nilai Kalori (GAR), Total Moisture (TM), Ash Content, serta estimasi kapasitas pasok bulanan untuk kebutuhan pengadaan B2B.',
+        dist_kicker: 'Jaringan Distribusi', dist_title: 'Ketersediaan Pasok & Titik Kontrak Aktif',
+        dist_subtitle: 'Pilih wilayah pulau untuk melihat titik PLTU tujuan, pelabuhan muat, jenis komoditas, GAR, dan volume.',
+        tbl_location: 'Titik Lokasi / Tujuan', tbl_type: 'Status', tbl_commodity: 'Komoditas', tbl_volume: 'Est. Volume / Bulan',
+        about_kicker: 'Profil Perusahaan & ESG', about_title: 'Membangun Rantai Pasok Energi Bersih Indonesia',
+        about_subtitle: 'Berkomitmen menghadirkan biomassa berkualitas tinggi dari sumber berkelanjutan dengan tata kelola yang transparan dan berdampak bagi masyarakat desa.',
+        about_profile_heading: 'PT Sinar Energi Utama',
+        about_profile_p1: 'PT Sinar Energi Utama adalah perusahaan pengadaan, pengolahan, dan distribusi biomassa energi yang berfokus pada pemenuhan kebutuhan co-firing Pembangkit Listrik Tenaga Uap (PLTU), boiler industri, serta pasar ekspor energi terbarukan.',
+        about_profile_p2: 'Untuk memperkuat kapasitas suplai, keandalan logistik, dan fleksibilitas pendanaan proyek, kami beroperasi secara sinergis bersama entitas grup/afiliasi PT Cahaya Bio Energi Utama.',
+        about_group_label: 'Struktur & Sinergi Grup',
+        about_seu_role: 'Pemasok Utama, Kemitraan PLTU / PLN EPI & Pengembangan Biochar',
+        about_cbeu_role: 'Entitas Afiliasi Penguatan Pengadaan, Agregasi & Distribusi',
+        pillars_kicker: 'Fokus Strategis', pillars_title: '3 Pilar Bisnis Utama',
+        pillar_1_title: 'Pengadaan & Suplai Biomassa',
+        pillar_1_desc: 'Penyediaan cangkang sawit, woodchip, wood pellet, sawdust, sekam padi, dan cacahan jagung secara kontinu untuk program co-firing PLTU dan industri dengan skema FOB, CIF, atau Franco lokasi.',
+        pillar_2_title: 'Pengembangan Biochar & Carbon Credit',
+        pillar_2_desc: 'Inisiatif pirolisis limbah bonggol jagung di Blora, Jawa Tengah bersama desa mitra untuk menghasilkan arang/biochar bernilai tinggi sekaligus membuka potensi proyek kredit karbon berkelanjutan.',
+        pillar_3_title: 'Riset & Pengembangan (R&D)',
+        pillar_3_desc: 'Optimasi efisiensi mesin shredder dan dryer untuk menekan kadar air biomassa serta riset pemanfaatan tanaman energi masa depan seperti sorgum.',
+        esg_kicker: 'Komitmen Keberlanjutan (ESG)', esg_title: 'Mengubah Limbah Pertanian Menjadi Ekonomi Sirkular',
+        esg_desc: 'Setiap ton biomassa yang kami suplai mengurangi timbunan limbah pertanian yang sebelumnya dibakar terbuka, menciptakan pendapatan tambahan bagi petani lokal, serta membantu menurunkan jejak emisi karbon.',
+        esg_btn: 'Diskusikan Kemitraan ESG',
+        gal_kicker: 'Dokumentasi Lapangan', gal_title: 'Galeri Operasional & Logistik',
+        gal_subtitle: 'Transparansi proses dari pengolahan bahan baku, uji laboratorium mutu, hingga pengelolaan stockpile dan pemuatan armada.',
+        gal_all: 'Semua', gal_prod: 'Produksi & Pengolahan', gal_qc: 'Quality Control', gal_log: 'Stockpile & Logistik',
+        cnt_kicker: 'Pengadaan B2B', cnt_title: 'Hubungi Tim Pengadaan Kami',
+        cnt_subtitle: 'Kirimkan kebutuhan spesifikasi, volume bulanan, dan skema pengiriman melalui formulir RFQ untuk mendapatkan penawaran harga terbaik.',
+        rfq_heading: 'Form Request for Quotation (RFQ)', rfq_sub: 'Tim komersial kami akan merespons dalam waktu maksimal 1x24 jam kerja.',
+        lbl_name: 'Nama Lengkap *', lbl_company: 'Nama Perusahaan *', lbl_email: 'Email Bisnis *', lbl_wa: 'Nomor WhatsApp *',
+        lbl_commodity: 'Komoditas *', lbl_volume: 'Est. Volume (ton/bln)', lbl_scheme: 'Skema Kirim', lbl_message: 'Pesan / Pelabuhan Tujuan',
+        btn_submit_rfq: 'Kirim Permintaan Penawaran',
+        direct_kicker: 'Komunikasi Cepat', direct_title: 'Kontak Langsung', btn_wa_chat: 'Chat WhatsApp Tim Pengadaan',
+        lbl_hours: 'JAM OPERASIONAL', val_hours: 'Senin – Jumat, 08:30 – 17:00 WIB',
+        footer_desc: 'Mitra pasokan biomassa berkelanjutan untuk co-firing PLTU, industri energi, pengembangan biochar, dan ekspor regional.',
+        footer_nav: 'Navigasi', footer_contact: 'Kontak'
+      },
+      en: {
+        nav_home: 'Home', nav_about: 'About Us', nav_biomass: 'Biomass', nav_gallery: 'Gallery', nav_contact: 'Contact Us',
+        cta_quote: 'Request Quote',
+        hero_badge: 'Industrial Biomass & Power Plant Co-Firing Supplier',
+        hero_title: 'Sustainable Biomass Supply Partner for National Energy',
+        hero_subtitle: 'PT Sinar Energi Utama delivers an integrated biomass supply chain—from local agricultural waste processing to bulk delivery for power plants and export markets with lab-verified quality.',
+        hero_btn_catalog: 'View Biomass Catalog',
+        hero_btn_profile: 'Download Company Profile',
+        stat_1_label: 'Active Contracts', stat_1_sub: 'Co-firing & industrial supply',
+        stat_2_label: 'Supply Points', stat_2_sub: 'Stockpiles & loading ports',
+        stat_3_label: 'Islands Covered', stat_3_sub: 'Java, Sumatra, Sulawesi',
+        stat_4_label: 'Circular Energy', stat_4_sub: 'Agri & wood waste based',
+        home_prod_kicker: 'Core Commodities', home_prod_title: 'Featured Products', home_prod_all: 'View All Specifications',
+        partners_kicker: 'Industry Trust', partners_title: 'Strategic B2B Partners & Clients',
+        partners_desc: 'Supporting national co-firing programs, industrial boilers, and renewable energy export networks.',
+        bio_kicker: 'Catalog & Technical Specs', bio_title: 'Biomass Commodities & Supply Map',
+        bio_subtitle: 'Standard specifications including Calorific Value (GAR), Total Moisture (TM), Ash Content, and estimated monthly supply capacity for B2B procurement.',
+        dist_kicker: 'Distribution Network', dist_title: 'Supply Availability & Active Contract Points',
+        dist_subtitle: 'Select an island region to view destination power plants, loading ports, commodities, GAR, and monthly volumes.',
+        tbl_location: 'Location / Destination', tbl_type: 'Status', tbl_commodity: 'Commodity', tbl_volume: 'Est. Volume / Month',
+        about_kicker: 'Company Profile & ESG', about_title: 'Building Indonesia’s Clean Energy Supply Chain',
+        about_subtitle: 'Committed to delivering high-quality biomass from sustainable sources with transparent governance and rural community impact.',
+        about_profile_heading: 'PT Sinar Energi Utama',
+        about_profile_p1: 'PT Sinar Energi Utama is a biomass sourcing, processing, and distribution company focused on co-firing supply for coal-fired power plants (PLTU), industrial boilers, and renewable energy export markets.',
+        about_profile_p2: 'To strengthen supply capacity, logistics reliability, and project financing flexibility, we operate synergistically with our affiliated group entity, PT Cahaya Bio Energi Utama.',
+        about_group_label: 'Group Structure & Synergy',
+        about_seu_role: 'Lead Supplier, PLTU / PLN EPI Partnerships & Biochar Development',
+        about_cbeu_role: 'Affiliated Entity for Sourcing, Aggregation & Distribution',
+        pillars_kicker: 'Strategic Focus', pillars_title: '3 Core Business Pillars',
+        pillar_1_title: 'Biomass Sourcing & Supply',
+        pillar_1_desc: 'Continuous supply of PKS, woodchip, wood pellet, sawdust, rice husk, and crushed corn cobs under FOB, CIF, or Franco plant schemes.',
+        pillar_2_title: 'Biochar & Carbon Credit',
+        pillar_2_desc: 'Corn cob pyrolysis initiatives in Blora, Central Java with partner villages to produce high-value biochar and unlock sustainable carbon credit projects.',
+        pillar_3_title: 'Research & Development (R&D)',
+        pillar_3_desc: 'Shredder and dryer efficiency optimization to reduce moisture content, plus sorghum research for long-term feedstock resilience.',
+        esg_kicker: 'Sustainability Commitment (ESG)', esg_title: 'Turning Agricultural Waste into Circular Value',
+        esg_desc: 'Every ton of biomass we supply reduces open-burned agricultural waste, generates additional income for local farmers, and lowers carbon emissions in power generation.',
+        esg_btn: 'Discuss ESG Partnership',
+        gal_kicker: 'Field Documentation', gal_title: 'Operations & Logistics Gallery',
+        gal_subtitle: 'Operational transparency from feedstock processing and lab quality checks to stockpile management and fleet dispatch.',
+        gal_all: 'All', gal_prod: 'Production & Processing', gal_qc: 'Quality Control', gal_log: 'Stockpile & Logistics',
+        cnt_kicker: 'B2B Procurement', cnt_title: 'Contact Our Procurement Team',
+        cnt_subtitle: 'Submit your technical specifications, monthly volume, and delivery terms through the RFQ form to receive a competitive quotation.',
+        rfq_heading: 'Request for Quotation (RFQ) Form', rfq_sub: 'Our commercial team will respond within 1 business day.',
+        lbl_name: 'Full Name *', lbl_company: 'Company Name *', lbl_email: 'Business Email *', lbl_wa: 'WhatsApp Number *',
+        lbl_commodity: 'Commodity *', lbl_volume: 'Est. Volume (MT/mo)', lbl_scheme: 'Delivery Term', lbl_message: 'Message / Destination Port',
+        btn_submit_rfq: 'Submit Quotation Request',
+        direct_kicker: 'Direct Line', direct_title: 'Quick Contact', btn_wa_chat: 'Chat Procurement on WhatsApp',
+        lbl_hours: 'OPERATING HOURS', val_hours: 'Monday – Friday, 08:30 – 17:00 WIB',
+        footer_desc: 'Sustainable biomass supply partner for power plant co-firing, industrial energy, biochar development, and regional export.',
+        footer_nav: 'Navigation', footer_contact: 'Contact'
+      }
+    };
+
+    let currentLang = 'id';
+    let selectedModalCommodity = '';
+
+    // ---------- SPA NAVIGATION ----------
+    function navigateTo(pageId) {
+      document.querySelectorAll('.spa-page').forEach(el => {
+        el.classList.remove('active');
+      });
+      const target = document.getElementById('page-' + pageId);
+      if (target) {
+        target.classList.add('active');
+      }
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        if (btn.dataset.nav === pageId) {
+          btn.classList.add('text-forest', 'bg-forest/5');
+          btn.classList.remove('text-ink-muted');
+        } else {
+          btn.classList.remove('text-forest', 'bg-forest/5');
+          btn.classList.add('text-ink-muted');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      menu.classList.toggle('hidden');
+      openIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    }
+
+    // ---------- LANGUAGE SWITCHER ----------
+    function setLanguage(lang) {
+      currentLang = lang;
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      // Toggle Button Styles (Desktop & Mobile)
+      const pairs = [['lang-id', 'lang-en'], ['lang-id-mob', 'lang-en-mob']];
+      pairs.forEach(([idBtn, enBtn]) => {
+        const bId = document.getElementById(idBtn);
+        const bEn = document.getElementById(enBtn);
+        if (lang === 'id') {
+          bId.classList.add('bg-forest', 'text-cream'); bId.classList.remove('text-ink-muted');
+          bEn.classList.remove('bg-forest', 'text-cream'); bEn.classList.add('text-ink-muted');
+        } else {
+          bEn.classList.add('bg-forest', 'text-cream'); bEn.classList.remove('text-ink-muted');
+          bId.classList.remove('bg-forest', 'text-cream'); bId.classList.add('text-ink-muted');
+        }
+      });
+    }
+
+    // ---------- RENDER HOME FEATURED PRODUCTS ----------
+    function renderHomeFeatured() {
+      const grid = document.getElementById('home-featured-grid');
+      const featured = BIOMASS_PRODUCTS.filter(p => p.featured);
+      grid.innerHTML = featured.map(item => `
+        <article class="bg-cream-card rounded-2xl p-6 border border-forest/10 hover:border-ochre/60 hover:shadow-lg transition-all flex flex-col justify-between">
+          <div>
+            <div class="inline-block px-2.5 py-1 rounded bg-forest/5 text-forest font-mono text-[10px] uppercase tracking-wider mb-3">${item.origin}</div>
+            <h3 class="font-serif text-xl font-medium text-forest mb-2">${item.name}</h3>
+            <p class="text-xs text-ink-muted leading-relaxed mb-4 line-clamp-2">${item.desc}</p>
+            <div class="space-y-1.5 text-xs border-t border-forest/10 pt-3 font-mono">
+              <div class="flex justify-between"><span class="text-ink-muted">GAR:</span><span class="text-forest font-semibold">${item.gar.split(' ')[0]} ${item.gar.split(' ')[1] || ''}</span></div>
+              <div class="flex justify-between"><span class="text-ink-muted">Cap:</span><span class="text-ink font-medium">${item.capacity}</span></div>
+            </div>
+          </div>
+          <button onclick="openSpecModal('${item.id}')" class="mt-5 w-full py-2.5 rounded-lg bg-cream-dark hover:bg-forest hover:text-cream text-forest text-xs font-semibold transition-colors">
+            Detail Spesifikasi
+          </button>
+        </article>
+      `).join('');
+    }
+
+    // ---------- RENDER BIOMASS CATALOG ----------
+    function renderBiomassFilters() {
+      const cats = ['Semua', 'Cangkang Sawit', 'Woodchip', 'Wood Pellet', 'Sawdust', 'Sekam Padi', 'Cacahan Jagung', 'Arang/Biochar'];
+      const wrap = document.getElementById('biomass-filters');
+      wrap.innerHTML = cats.map((cat, idx) => `
+        <button onclick="filterBiomass('${cat}')" data-cat="${cat}" class="bio-tab px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-all ${idx === 0 ? 'bg-forest text-cream' : 'bg-cream-dark text-ink-muted hover:text-forest'}">
+          ${cat}
+        </button>
+      `).join('');
+    }
+
+    function filterBiomass(cat) {
+      document.querySelectorAll('.bio-tab').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.classList.add('bg-forest', 'text-cream');
+          btn.classList.remove('bg-cream-dark', 'text-ink-muted');
+        } else {
+          btn.classList.remove('bg-forest', 'text-cream');
+          btn.classList.add('bg-cream-dark', 'text-ink-muted');
+        }
+      });
+      const items = cat === 'Semua' ? BIOMASS_PRODUCTS : BIOMASS_PRODUCTS.filter(p => p.category === cat);
+      const grid = document.getElementById('biomass-grid');
+      grid.innerHTML = items.map(item => `
+        <article class="bg-cream-card rounded-2xl border border-forest/15 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+          <div class="p-6">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <span class="px-2.5 py-1 rounded bg-ochre-light text-ochre border border-ochre/25 font-mono text-[10px] uppercase tracking-wider font-semibold">${item.category}</span>
+              <span class="text-[11px] font-mono text-ink-muted">${item.origin}</span>
+            </div>
+            <h3 class="font-serif text-2xl font-medium text-forest mb-2">${item.name}</h3>
+            <p class="text-sm text-ink-muted mb-5 leading-relaxed">${item.desc}</p>
+
+            <table class="w-full text-xs font-mono border-t border-forest/10">
+              <tbody class="divide-y divide-forest/10">
+                <tr><td class="py-2 text-ink-muted">Nilai Kalori (GAR)</td><td class="py-2 text-right font-semibold text-forest">${item.gar}</td></tr>
+                <tr><td class="py-2 text-ink-muted">Total Moisture</td><td class="py-2 text-right text-ink">${item.tm}</td></tr>
+                <tr><td class="py-2 text-ink-muted">Ash Content</td><td class="py-2 text-right text-ink">${item.ash}</td></tr>
+                <tr><td class="py-2 text-ink-muted">Kapasitas Pasok</td><td class="py-2 text-right font-semibold text-ochre">${item.capacity}</td></tr>
+                <tr><td class="py-2 text-ink-muted">Skema Kirim</td><td class="py-2 text-right text-ink">${item.scheme}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="px-6 py-4 bg-cream border-t border-forest/10 flex items-center gap-3">
+            <button onclick="openSpecModal('${item.id}')" class="flex-1 py-2.5 rounded-lg bg-forest hover:bg-forest-light text-cream text-xs font-semibold transition-colors">
+              Lihat Detail Lengkap
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // ---------- DISTRIBUTION REGION TABS ----------
+    function filterRegion(region) {
+      document.querySelectorAll('.region-tab').forEach(btn => {
+        if (btn.dataset.region === region) {
+          btn.classList.add('bg-forest', 'text-cream');
+          btn.classList.remove('text-ink-muted');
+        } else {
+          btn.classList.remove('bg-forest', 'text-cream');
+          btn.classList.add('text-ink-muted');
+        }
+      });
+
+      const tbody = document.getElementById('distribution-tbody');
+      const rows = DISTRIBUTION_DATA[region] || [];
+      tbody.innerHTML = rows.map(r => `
+        <tr class="hover:bg-cream transition-colors">
+          <td class="py-4 px-4 font-medium text-forest">${r.location}</td>
+          <td class="py-4 px-4">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono ${r.type.includes('Aktif') ? 'bg-forest/10 text-forest' : 'bg-ochre-light text-ochre'}">${r.type}</span>
+          </td>
+          <td class="py-4 px-4 text-ink-muted">${r.commodity}</td>
+          <td class="py-4 px-4 font-mono text-forest">${r.gar}</td>
+          <td class="py-4 px-4 font-mono font-semibold text-ink">${r.volume}</td>
+        </tr>
+      `).join('');
+    }
+
+    // ---------- GALLERY INDUSTRIAL SVG GENERATOR ----------
+    function createGallerySVG(type) {
+      const configs = {
+        pyrolysis: { label: 'PYROLYSIS UNIT • BIOCHAR', accent: '#C48E3F', shape: '<rect x="110" y="65" width="180" height="90" rx="8" fill="#1E4A38" stroke="#C48E3F" stroke-width="2"/><path d="M145 155v25m110-25v25" stroke="#C48E3F" stroke-width="4"/><circle cx="200" cy="110" r="24" fill="#143326" stroke="#C48E3F" stroke-width="2"/>' },
+        shredder: { label: 'SHREDDER & DRYING LINE', accent: '#C48E3F', shape: '<polygon points="90,140 160,80 280,80 310,140" fill="#1E4A38" stroke="#F7F6F2" stroke-opacity="0.5" stroke-width="2"/><rect x="120" y="140" width="160" height="28" rx="4" fill="#C48E3F" fill-opacity="0.85"/>' },
+        lab: { label: 'LABORATORY • GAR / TM / ASH', accent: '#C48E3F', shape: '<path d="M170 60h60m-45 0v45l-30 55h90l-30-55V60" fill="none" stroke="#C48E3F" stroke-width="2.5" stroke-linejoin="round"/><line x1="168" y1="135" x2="232" y2="135" stroke="#F7F6F2" stroke-opacity="0.6" stroke-width="2"/>' },
+        stockpile: { label: 'STOCKPILE & WEIGHBRIDGE', accent: '#C48E3F', shape: '<path d="M70 165 L165 75 L255 165 Z" fill="#1E4A38" stroke="#C48E3F" stroke-width="2"/><path d="M170 165 L250 95 L330 165 Z" fill="#2B5B47" stroke="#F7F6F2" stroke-opacity="0.4" stroke-width="1.5"/>' },
+        logistics: { label: 'BULK FLEET DISPATCH', accent: '#C48E3F', shape: '<rect x="95" y="95" width="145" height="65" rx="4" fill="#1E4A38" stroke="#C48E3F" stroke-width="2"/><path d="M240 115h45l20 25v20h-65z" fill="#2B5B47" stroke="#C48E3F" stroke-width="2"/><circle cx="135" cy="165" r="14" fill="#0D231A" stroke="#F7F6F2" stroke-width="2"/><circle cx="275" cy="165" r="14" fill="#0D231A" stroke="#F7F6F2" stroke-width="2"/>' },
+        moisture: { label: 'MOISTURE INSPECTION', accent: '#C48E3F', shape: '<rect x="155" y="65" width="90" height="105" rx="10" fill="#1E4A38" stroke="#C48E3F" stroke-width="2"/><rect x="170" y="82" width="60" height="32" rx="4" fill="#143326"/><text x="200" y="102" fill="#C48E3F" font-family="JetBrains Mono" font-size="11" text-anchor="middle">14.2%</text>' }
+      };
+      const c = configs[type] || configs.stockpile;
+      return `
+        <svg viewBox="0 0 400 225" class="w-full h-auto block" role="img" aria-label="${c.label}">
+          <rect width="400" height="225" fill="#143326"/>
+          <path d="M0 180h400" stroke="#F7F6F2" stroke-opacity="0.15" stroke-width="1"/>
+          <path d="M20 20h10m-10 0v10M380 20h-10m10 0v10" stroke="#C48E3F" stroke-width="1.5"/>
+          ${c.shape}
+          <text x="20" y="205" fill="#F7F6F2" fill-opacity="0.7" font-family="JetBrains Mono" font-size="10">${c.label}</text>
+        </svg>
+      `;
+    }
+
+    function filterGallery(cat) {
+      document.querySelectorAll('.gal-tab').forEach(btn => {
+        if (btn.dataset.gal === cat) {
+          btn.classList.add('bg-forest', 'text-cream');
+          btn.classList.remove('bg-cream-dark', 'text-ink-muted');
+        } else {
+          btn.classList.remove('bg-forest', 'text-cream');
+          btn.classList.add('bg-cream-dark', 'text-ink-muted');
+        }
+      });
+
+      const items = cat === 'semua' ? GALLERY_ITEMS : GALLERY_ITEMS.filter(g => g.cat === cat);
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = items.map(g => `
+        <button onclick="openLightbox(${g.id})" class="group text-left bg-cream-card rounded-2xl overflow-hidden border border-forest/15 shadow-sm hover:shadow-lg transition-all flex flex-col">
+          <div class="overflow-hidden border-b border-forest/10">
+            <div class="group-hover:scale-[1.03] transition-transform duration-300">
+              ${createGallerySVG(g.svgType)}
+            </div>
+          </div>
+          <div class="p-5">
+            <div class="text-[10px] font-mono uppercase tracking-wider text-ochre mb-1">${g.meta}</div>
+            <h3 class="font-serif text-lg font-medium text-forest group-hover:text-ochre transition-colors">${g.title}</h3>
+            <p class="text-xs text-ink-muted mt-1.5 line-clamp-2">${g.desc}</p>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    // ---------- MODALS & TOAST ----------
+    function openSpecModal(id) {
+      const item = BIOMASS_PRODUCTS.find(p => p.id === id);
+      if (!item) return;
+      selectedModalCommodity = item.category;
+      document.getElementById('modal-cat').textContent = item.category + ' • ' + item.origin;
+      document.getElementById('modal-title').textContent = item.name;
+      document.getElementById('modal-desc').textContent = item.desc;
+      document.getElementById('modal-specs').innerHTML = `
+        <tr><td class="py-2.5 px-4 text-ink-muted">Nilai Kalori (GAR)</td><td class="py-2.5 px-4 text-right font-mono font-semibold text-forest">${item.gar}</td></tr>
+        <tr><td class="py-2.5 px-4 text-ink-muted">Total Moisture (TM)</td><td class="py-2.5 px-4 text-right font-mono">${item.tm}</td></tr>
+        <tr><td class="py-2.5 px-4 text-ink-muted">Ash Content</td><td class="py-2.5 px-4 text-right font-mono">${item.ash}</td></tr>
+        <tr><td class="py-2.5 px-4 text-ink-muted">Total Sulfur</td><td class="py-2.5 px-4 text-right font-mono">${item.sulfur}</td></tr>
+        <tr><td class="py-2.5 px-4 text-ink-muted">Kapasitas Pasok</td><td class="py-2.5 px-4 text-right font-mono font-semibold text-ochre">${item.capacity}</td></tr>
+        <tr><td class="py-2.5 px-4 text-ink-muted">Skema Pengiriman</td><td class="py-2.5 px-4 text-right font-mono">${item.scheme}</td></tr>
+      `;
+      const modal = document.getElementById('spec-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSpecModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      const modal = document.getElementById('spec-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function goToRFQFromModal() {
+      closeSpecModal();
+      navigateTo('kontak');
+      setTimeout(() => {
+        const select = document.getElementById('rfq-commodity');
+        if (select && selectedModalCommodity) {
+          for (let opt of select.options) {
+            if (opt.value.toLowerCase().includes(selectedModalCommodity.toLowerCase().split('/')[0].trim())) {
+              select.value = opt.value;
+              break;
+            }
+          }
+        }
+      }, 250);
+    }
+
+    function openLightbox(id) {
+      const g = GALLERY_ITEMS.find(x => x.id === id);
+      if (!g) return;
+      document.getElementById('lightbox-media').innerHTML = createGallerySVG(g.svgType);
+      document.getElementById('lightbox-meta').textContent = g.meta;
+      document.getElementById('lightbox-title').textContent = g.title;
+      document.getElementById('lightbox-desc').textContent = g.desc;
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox(e) {
+      if (e && e.target !== e.currentTarget) return;
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    let toastTimer;
+    function showToast(title, msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 4200);
+    }
+
+    function downloadProfile() {
+      showToast(
+        currentLang === 'id' ? 'Mengunduh Company Profile' : 'Downloading Company Profile',
+        currentLang === 'id' ? 'File PDF PT_Sinar_Energi_Utama_Profile_2026.pdf siap diunduh.' : 'PDF file PT_Sinar_Energi_Utama_Profile_2026.pdf is ready.'
+      );
+    }
+
+    function handleRFQSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('rfq-name').value.trim();
+      const company = document.getElementById('rfq-company').value.trim();
+      const email = document.getElementById('rfq-email').value.trim();
+      const commodity = document.getElementById('rfq-commodity').value;
+
+      if (!name || !company || !email || !commodity) {
+        showToast(
+          currentLang === 'id' ? 'Mohon Lengkapi Form' : 'Incomplete Form',
+          currentLang === 'id' ? 'Nama, Perusahaan, Email, dan Komoditas wajib diisi.' : 'Name, Company, Email, and Commodity are required.'
+        );
+        return;
+      }
+
+      showToast(
+        currentLang === 'id' ? 'Permintaan Penawaran Terkirim' : 'RFQ Submitted Successfully',
+        currentLang === 'id'
+          ? `Terima kasih ${name} (${company}). Tim pengadaan akan menghubungi Anda terkait ${commodity}.`
+          : `Thank you ${name} (${company}). Our procurement team will contact you regarding ${commodity}.`
+      );
+      e.target.reset();
+    }
+
+    // ---------- INITIALIZE ----------
+    document.addEventListener('DOMContentLoaded', () => {
+      renderHomeFeatured();
+      renderBiomassFilters();
+      filterBiomass('Semua');
+      filterRegion('jawa');
+      filterGallery('semua');
+    });
+  </script>
+</body>
+</html>
